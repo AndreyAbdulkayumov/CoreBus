@@ -51,10 +51,34 @@
   <url type="bugtracker">https://github.com/AndreyAbdulkayumov/CoreBus/issues</url>
   <url type="vcs-browser">https://github.com/AndreyAbdulkayumov/CoreBus</url>
   <screenshots>
-    <screenshot type="default">
-      <image>https://github.com/user-attachments/assets/5eeee42f-08b5-4c03-9c16-631cb88dc4e4</image>
+	<screenshot type="default">
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/ModbusDark.png</image>
+      <caption>Modbus workspace in the dark theme</caption>
+    </screenshot>
+	<screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/ModbusLight.png</image>
+      <caption>Modbus workspace in the light theme</caption>
+    </screenshot>
+	<screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/ModbusDataVisualization.jpg</image>
+      <caption>Modbus data visualization</caption>
+    </screenshot>
+	<screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/ModbusMonitoring.png</image>
       <caption>Monitoring register values</caption>
     </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/Chart.png</image>
+      <caption>Live chart of register values</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/MacrosWorkspaceAndEdit.jpg</image>
+      <caption>Creating and editing command macros</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/NoProtocol.png</image>
+      <caption>No protocol mode</caption>
+    </screenshot> 
   </screenshots>
   <releases>
     <release version="3.5.3" date="2026-09-30">

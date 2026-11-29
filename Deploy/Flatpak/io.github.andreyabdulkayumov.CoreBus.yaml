@@ -33,3 +33,6 @@ modules:
       - dotnet publish CoreBus.Desktop.csproj -c Release --no-self-contained --source ./nuget-sources
       - mkdir -p ${FLATPAK_DEST}/bin
       - cp -r bin/Release/net10.0/publish/* ${FLATPAK_DEST}/bin
+      - install -Dm644 Deploy/Flatpak/MainLogo.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/io.github.andreyabdulkayumov.CoreBus.png
+      - install -Dm644 Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.desktop ${FLATPAK_DEST}/share/applications/io.github.andreyabdulkayumov.CoreBus.desktop
+      - install -Dm644 Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.andreyabdulkayumov.CoreBus.metainfo.xml

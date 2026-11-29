@@ -30,7 +30,7 @@ bash Deploy/Flatpak/setup-dependencies.sh
 | --- | --- |
 | [io.github.andreyabdulkayumov.CoreBus.desktop](io.github.andreyabdulkayumov.CoreBus.desktop) | `/app/share/applications/io.github.andreyabdulkayumov.CoreBus.desktop` |
 | [io.github.andreyabdulkayumov.CoreBus.metainfo.xml](io.github.andreyabdulkayumov.CoreBus.metainfo.xml) | `/app/share/metainfo/io.github.andreyabdulkayumov.CoreBus.metainfo.xml` |
-| [MainLogo.png](../Chocolatey/MainLogo.png) | `/app/share/icons/hicolor/256x256/apps/io.github.andreyabdulkayumov.CoreBus.png` |
+| [MainLogo.png](MainLogo.png) | `/app/share/icons/hicolor/256x256/apps/io.github.andreyabdulkayumov.CoreBus.png` |
 
 Файл `.desktop` запускает `CoreBus`, поэтому исполняемый файл с этим именем должен быть доступен из `/app/bin`. При подготовке следующего релиза обновите версию и дату в MetaInfo. [Расположение файлов Flatpak](https://docs.flatpak.org/en/latest/conventions.html) · [Проверка MetaInfo](https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines#validation)
 

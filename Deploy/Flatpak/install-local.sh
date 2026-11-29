@@ -64,7 +64,7 @@ install -d "$app_dir/bin" "$app_dir/lib/corebus" "$app_dir/share/applications"
 cp -a -- "$work_dir/publish/." "$app_dir/lib/corebus/"
 chmod +x "$app_dir/lib/corebus/CoreBus"
 install -Dm644 "$repo_root/LICENSE.md" "$app_dir/share/licenses/$app_id/LICENSE.md"
-install -Dm644 "$repo_root/Deploy/Chocolatey/MainLogo.png" \
+install -Dm644 "$repo_root/Deploy/Flatpak/MainLogo.png" \
     "$app_dir/share/icons/hicolor/256x256/apps/$app_id.png"
 
 cat > "$app_dir/bin/corebus" <<'LAUNCHER'
