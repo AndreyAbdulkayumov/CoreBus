@@ -97,7 +97,7 @@ public class FileSystemService : IFileSystemService
             Process.Start(new ProcessStartInfo
             {
                 FileName = "xdg-open",
-                Arguments = manualPath,
+                ArgumentList = { manualPath },
                 UseShellExecute = false,
             });
 
