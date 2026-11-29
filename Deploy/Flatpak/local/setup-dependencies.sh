@@ -18,7 +18,7 @@ if (( EUID == 0 )); then
     exit 1
 fi
 
-repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
+repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P)
 cd -- "$repo_root"
 sdk_dir="${XDG_DATA_HOME:-$HOME/.local/share}/corebus/dotnet"
 runtime_version=26.08
@@ -78,4 +78,4 @@ flatpak install --user --noninteractive --or-update --arch="$arch" flathub \
     "org.freedesktop.Sdk//$runtime_version" \
     "org.freedesktop.Sdk.Extension.dotnet10//$runtime_version"
 
-printf '\nDependencies are ready. Run from the CoreBus directory:\n  bash Deploy/Flatpak/install-local.sh\n'
+printf '\nDependencies are ready. Run from the CoreBus directory:\n  bash Deploy/Flatpak/local/install-local.sh\n'

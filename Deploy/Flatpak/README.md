@@ -1,20 +1,6 @@
 # Публикация CoreBus во Flathub и локальная установка
 
-Для публикации Flathub собирает CoreBus по манифесту из заявки на GitHub. Для быстрой проверки текущих исходников можно сразу воспользоваться [локальной установкой](#локальная-установка-из-исходников).
-
-## Подготовка Linux
-
-Перед локальной сборкой или проверкой заявки запустите из корня CoreBus [скрипт подготовки](setup-dependencies.sh) от своего пользователя.
-
-```bash
-bash Deploy/Flatpak/setup-dependencies.sh
-```
-
-На системах с APT или DNF скрипт устанавливает или обновляет Flatpak, Git, средства загрузки и системные библиотеки .NET. Для этого он вызывает `sudo`. На других дистрибутивах заранее установите `flatpak`, `git`, `curl`, `tar`, `gzip` и системные библиотеки .NET 10 через свой пакетный менеджер. [Подготовка Flatpak по дистрибутивам](https://flathub.org/en/setup) · [Системные библиотеки .NET](https://learn.microsoft.com/en-us/dotnet/core/install/linux-scripted-manual#dependencies)
-
-Скрипт скачивает или обновляет .NET 10 SDK в `${XDG_DATA_HOME:-$HOME/.local/share}/corebus/dotnet`. Скрипт локальной установки автоматически находит этот SDK. При подготовке заполняется кэш NuGet для архитектуры машины по версиям проекта. Скрипт также устанавливает или обновляет пользовательские компоненты Flathub, в том числе `org.flatpak.Builder`, Freedesktop Platform и SDK 26.08, расширение SDK для .NET 10. [Установка .NET SDK](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script) · [Расширение SDK для .NET 10](https://github.com/flathub/org.freedesktop.Sdk.Extension.dotnet10)
-
-Повторите эту команду, когда понадобится обновить инструменты. Дополнительные компоненты для заявки `prepare-flathub.sh` получит по её манифесту при сборке.
+Для публикации Flathub собирает CoreBus по манифесту из заявки на GitHub. Тот же манифест используется для [локальной тестовой установки](local/README.md).
 
 ## Первая публикация во Flathub
 
@@ -36,10 +22,10 @@ bash Deploy/Flatpak/setup-dependencies.sh
 
 Flathub требует писать манифест без помощи ИИ, вручную открывать PR и самостоятельно писать текст заявки, коммитов и ответов на ревью. Если в приложение или его упаковку входят материалы, созданные с помощью ИИ, укажите затронутые части и примерный объём. Этот README и скрипты для локальных проверок подготовлены с помощью ИИ. Файл .desktop подготовлен с помощью ИИ целиком. ИИ использован для подготовки части MetaInfo и разметки списка возможностей. Текст списка предоставил автор CoreBus. [Политика Flathub](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
 
-Для офлайн-сборки создайте список NuGet из тех же исходников, которые выбрали для заявки. После подготовки Linux запустите из корня CoreBus следующий скрипт. Понадобится Python 3.10 или новее.
+Для офлайн-сборки создайте список NuGet из тех же исходников, которые выбрали для заявки. После [подготовки Linux](local/README.md#подготовка-linux) запустите из корня CoreBus следующий скрипт. Понадобится Python 3.10 или новее.
 
 ```bash
-bash Deploy/Flatpak/generate-nuget-sources.sh
+bash Deploy/Flatpak/local/generate-nuget-sources.sh
 ```
 
 Скрипт запускает Flatpak .NET Generator для .NET 10 и Freedesktop 26.08, проверяет список по результату восстановления пакетов и сохраняет `Deploy/Flatpak/nuget-sources.json`. При переносе манифеста в форк положите сгенерированный JSON рядом с ним. [Flatpak .NET Generator](https://github.com/flatpak/flatpak-builder-tools/tree/master/dotnet)
@@ -61,21 +47,16 @@ git -C "$FLATHUB_DIR" switch -c corebus-submission
 
 ### 3. Соберите и проверьте кандидат на публикацию
 
-В том же терминале из корня CoreBus запустите скрипт с манифестом из форка. В примере используется расширение `.yaml`.
+В том же терминале из корня CoreBus установите тестовую сборку по манифесту из форка. В примере используется расширение `.yaml`.
 
 ```bash
-bash Deploy/Flatpak/prepare-flathub.sh "$FLATHUB_DIR/$APP_ID.yaml"
+bash Deploy/Flatpak/local/install-local.sh "$FLATHUB_DIR/$APP_ID.yaml"
+flatpak run --user "$APP_ID//test"
 ```
 
-Скрипт установит `org.flatpak.Builder` при необходимости, проверит манифест линтером, соберёт пакет в песочнице и проверит получившийся репозиторий. Скопируйте путь, который скрипт напечатал после `Validated Flatpak repository`, и установите сборку из него.
+Скрипт использует `org.flatpak.Builder` для проверки манифеста, сборки в песочнице и проверки итогового OSTree-репозитория. После успешной проверки он устанавливает ветку `test` из этого репозитория. Чтобы только собрать и проверить репозиторий, передайте манифест в [prepare-flathub.sh](local/prepare-flathub.sh).
 
-```bash
-BUILT_REPO='/абсолютный/путь/к/preflight.XXXXXXXX/repo'
-flatpak install --user "$BUILT_REPO" "$APP_ID"
-flatpak run --user "$APP_ID"
-```
-
-Проверьте запуск, сохранение настроек и соединения, для которых пакет запрашивает разрешения. [Сборка и проверка по инструкции Flathub](https://docs.flathub.org/docs/for-app-authors/submission#build-and-install)
+Проверьте запуск, сохранение настроек, TCP и последовательный порт со штатными разрешениями пакета. [Сборка и проверка по инструкции Flathub](https://docs.flathub.org/docs/for-app-authors/submission#build-and-install)
 
 ### 4. Отправьте заявку на ревью
 
@@ -97,33 +78,4 @@ git -C "$FLATHUB_DIR" push -u origin corebus-submission
 
 После одобрения Flathub создаст отдельный репозиторий приложения, соберёт пакет и опубликует его. Включите двухфакторную аутентификацию на GitHub и примите приглашение в репозиторий приложения в течение недели. Следующие стабильные версии подаются через PR в ветку `master` репозитория приложения. [Одобрение заявки](https://docs.flathub.org/docs/for-app-authors/submission#approval) · [Публикация обновлений](https://docs.flathub.org/docs/for-app-authors/maintenance#creating-updates)
 
-Когда пакет появится во Flathub, его можно установить командой `flatpak install --user flathub "$APP_ID"`. Если на той же машине ещё установлен кандидат из локального репозитория с этим ID, сначала удалите его командой `flatpak uninstall --user "$APP_ID"`.
-
-## Локальная установка из исходников
-
-Понадобятся Linux с X11 или XWayland, Flatpak и .NET 10 SDK. Скрипт поддерживает `x86_64` и `aarch64`. Для загрузки зависимостей нужен доступ к NuGet и Flathub.
-
-Из корня CoreBus выполните:
-
-```bash
-bash Deploy/Flatpak/install-local.sh
-flatpak run --user io.github.andreyabdulkayumov.CoreBusLocal//local
-```
-
-Скрипт собирает текущие исходники, устанавливает пакет для текущего пользователя и сохраняет `CoreBus-local-<архитектура>.flatpak` в `Deploy/Artifacts/Flatpak/`. Повторный запуск переустановит локальную сборку. Настройки, макросы и журналы находятся в `~/.var/app/io.github.andreyabdulkayumov.CoreBusLocal/data/CoreBus/`.
-
-Для установки уже собранного файла на другой Linux-машине той же архитектуры потребуется только Flatpak. Выполните в каталоге с файлом пакета:
-
-```bash
-flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user --bundle "./CoreBus-local-$(flatpak --default-arch).flatpak"
-flatpak run --user io.github.andreyabdulkayumov.CoreBusLocal//local
-```
-
-Для проверки последовательного порта предоставьте доступ к устройствам на время запуска. У пользователя Linux также должны быть права на нужный `/dev/tty*`.
-
-```bash
-flatpak run --user --device=all io.github.andreyabdulkayumov.CoreBusLocal//local
-```
-
-Чтобы удалить локальный пакет, выполните `flatpak uninstall --user io.github.andreyabdulkayumov.CoreBusLocal//local`.
+Когда пакет появится во Flathub, его можно установить командой `flatpak install --user flathub "$APP_ID"`. Тестовую ветку при необходимости можно удалить отдельно командой `flatpak uninstall --user "$APP_ID//test"`.

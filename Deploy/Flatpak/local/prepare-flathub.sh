@@ -2,12 +2,20 @@
 set -euo pipefail
 
 usage() {
-    printf 'Usage: bash %s PATH_TO_MANIFEST\nBuild and lint a Flathub submission candidate locally.\n' "${0##*/}"
+    printf 'Usage: bash %s [--install] PATH_TO_MANIFEST\nBuild and lint a Flathub submission candidate locally. With --install, install the test branch for the current user.\n' "${0##*/}"
 }
 
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then
     usage
     exit 0
+fi
+
+install_test=false
+build_args=()
+if [[ ${1:-} == --install ]]; then
+    install_test=true
+    build_args=(--default-branch=test)
+    shift
 fi
 if (( $# != 1 )); then
     usage >&2
@@ -28,7 +36,7 @@ fi
 
 manifest=$(realpath -- "$1")
 manifest_dir=$(dirname -- "$manifest")
-repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
+repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd -P)
 output_dir="$repo_root/Deploy/Artifacts/Flatpak"
 builder=org.flatpak.Builder
 
@@ -39,13 +47,30 @@ fi
 
 mkdir -p -- "$output_dir"
 work_dir=$(mktemp -d "$output_dir/preflight.XXXXXXXX")
+repo_dir="$work_dir/repo"
 printf 'Build directory: %s\n' "$work_dir"
+
 # flathub-build writes to builddir and repo in its working directory.
 flatpak run --user --filesystem="$manifest_dir:ro" --cwd="$manifest_dir" \
     --command=flatpak-builder-lint "$builder" manifest "$manifest"
 flatpak run --user --filesystem="$manifest_dir:ro" --filesystem="$work_dir" --cwd="$work_dir" \
-    --command=flathub-build "$builder" "$manifest"
+    --command=flathub-build "$builder" "${build_args[@]}" "$manifest"
 flatpak run --user --filesystem="$work_dir:ro" \
-    --command=flatpak-builder-lint "$builder" repo "$work_dir/repo"
+    --command=flatpak-builder-lint "$builder" repo "$repo_dir"
 
-printf '\nValidated Flatpak repository: %s/repo\n' "$work_dir"
+printf '\nValidated Flatpak repository: %s\n' "$repo_dir"
+
+if [[ $install_test == true ]]; then
+    # Flathub requires the manifest filename to match the application ID.
+    app_id=${manifest##*/}
+    app_id=${app_id%.*}
+    current_ref=$(flatpak info --user --show-ref "$app_id" 2>/dev/null || true)
+    test_ref="$app_id//test"
+    flatpak install --user --noninteractive --reinstall --app "$repo_dir" "$test_ref"
+
+    # Installing a new branch can make it the default launcher.
+    if [[ $current_ref == app/"$app_id"/* && $current_ref != */test ]]; then
+        flatpak make-current --user "$app_id" "${current_ref##*/}"
+    fi
+    printf '\nRun: flatpak run --user %s\n' "$test_ref"
+fi
