@@ -20,12 +20,16 @@ bash Deploy/Flatpak/local/setup-dependencies.sh
 
 Понадобятся Linux с графическим сеансом, Flatpak и готовый манифест с зафиксированными исходниками и списком NuGet. Скрипт по умолчанию использует `Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.yaml`. Дополнительный аргумент позволяет передать другой манифест с тем же форматом имени файла, который требуется во Flathub.
 
-Из корня CoreBus выполните:
+Команду установки запускайте из корня CoreBus. Остальные команды можно выполнить из любой папки.
 
-```bash
-bash Deploy/Flatpak/local/install-local.sh
-flatpak run --user io.github.andreyabdulkayumov.CoreBus//test
-```
+| Действие | Команда |
+| --- | --- |
+| Установить или переустановить | `bash Deploy/Flatpak/local/install-local.sh` |
+| Запустить | `flatpak run --user io.github.andreyabdulkayumov.CoreBus//test` |
+| Проверить установку | `flatpak info --user io.github.andreyabdulkayumov.CoreBus//test` |
+| Удалить | `flatpak uninstall --user io.github.andreyabdulkayumov.CoreBus//test` |
+
+Если пакет установлен, `flatpak info` покажет сведения о сборке. Если пакета нет, команда сообщит об этом.
 
 Сборка использует исходники, зависимости, метаданные и разрешения из манифеста. Скрипт выводит путь к результату в `Deploy/Artifacts/Flatpak/preflight.XXXXXXXX/repo`. Повторный запуск переустанавливает ветку `test`. При запуске указывайте `//test`. У веток с одинаковым App ID общие данные пользователя, поэтому для проверки на чистых настройках используйте отдельную учётную запись Linux.
 
@@ -38,5 +42,3 @@ flatpak run --user io.github.andreyabdulkayumov.CoreBus//test
 ```
 
 Для проверки последовательного порта у пользователя Linux должны быть права на соответствующий `/dev/tty*`.
-
-Чтобы удалить тестовую сборку, выполните `flatpak uninstall --user io.github.andreyabdulkayumov.CoreBus//test`.
