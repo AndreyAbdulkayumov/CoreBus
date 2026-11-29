@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CoreBus
+Comment=Cross-platform (Windows, Linux) Modbus (TCP/RTU/ASCII) GUI terminal
+Exec=CoreBus
+Icon=io.github.andreyabdulkayumov.CoreBus
+Terminal=false
+Categories=Development;Electronics;
+Keywords=Modbus;Serial;TCP;RTU;ASCII;COM;CoreBus;

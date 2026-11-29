@@ -24,7 +24,17 @@ bash Deploy/Flatpak/setup-dependencies.sh
 - Выберите постоянный ID приложения. В командах ниже используется `io.github.andreyabdulkayumov.CoreBus` на основе адреса репозитория CoreBus. Если выберете другой ID, замените его в командах и метаданных. [Правила выбора ID](https://docs.flathub.org/docs/for-app-authors/requirements#application-id)
 - Напишите манифест `<ID>.yaml`, `<ID>.yml` или `<ID>.json`. Укажите зафиксированный релиз исходников, актуальную среду выполнения из Flathub и источники зависимостей NuGet для офлайн-сборки `CoreBus.Desktop/CoreBus.Desktop.csproj`. Flathub обычно собирает пакеты для `x86_64` и `aarch64`. Если поддерживается только одна архитектура, укажите её в `flathub.json`. [Сборка из исходников](https://docs.flathub.org/docs/for-app-authors/requirements#building-from-source) · [Необходимые файлы](https://docs.flathub.org/docs/for-app-authors/requirements#required-files)
 
-Flathub требует писать манифест без помощи ИИ, вручную открывать PR и самостоятельно писать текст заявки, коммитов и ответов на ревью. Если в приложение или его упаковку входят материалы, созданные с помощью ИИ, укажите затронутые части и примерный объём. Этот README и скрипты для локальных проверок подготовлены с помощью ИИ. [Политика Flathub](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
+Файлы для установки уже находятся в исходниках CoreBus. При упаковке каждому соответствует путь внутри пакета.
+
+| Исходник | Путь в пакете |
+| --- | --- |
+| [io.github.andreyabdulkayumov.CoreBus.desktop](io.github.andreyabdulkayumov.CoreBus.desktop) | `/app/share/applications/io.github.andreyabdulkayumov.CoreBus.desktop` |
+| [io.github.andreyabdulkayumov.CoreBus.metainfo.xml](io.github.andreyabdulkayumov.CoreBus.metainfo.xml) | `/app/share/metainfo/io.github.andreyabdulkayumov.CoreBus.metainfo.xml` |
+| [MainLogo.png](../Chocolatey/MainLogo.png) | `/app/share/icons/hicolor/256x256/apps/io.github.andreyabdulkayumov.CoreBus.png` |
+
+Файл `.desktop` запускает `CoreBus`, поэтому исполняемый файл с этим именем должен быть доступен из `/app/bin`. При подготовке следующего релиза обновите версию и дату в MetaInfo. [Расположение файлов Flatpak](https://docs.flatpak.org/en/latest/conventions.html) · [Проверка MetaInfo](https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines#validation)
+
+Flathub требует писать манифест без помощи ИИ, вручную открывать PR и самостоятельно писать текст заявки, коммитов и ответов на ревью. Если в приложение или его упаковку входят материалы, созданные с помощью ИИ, укажите затронутые части и примерный объём. Этот README и скрипты для локальных проверок подготовлены с помощью ИИ. Файл .desktop подготовлен с помощью ИИ целиком. ИИ использован для подготовки части MetaInfo и разметки списка возможностей. Текст списка предоставил автор CoreBus. [Политика Flathub](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
 
 ### 2. Подготовьте ветку заявки
 

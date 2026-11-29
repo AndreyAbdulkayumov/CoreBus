@@ -1,0 +1,35 @@
+id: io.github.andreyabdulkayumov.CoreBus
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.dotnet8
+build-options:
+  prepend-path: "/usr/lib/sdk/dotnet10/bin"
+  append-ld-library-path: "/usr/lib/sdk/dotnet10/lib"
+  prepend-pkg-config-path: "/usr/lib/sdk/dotnet10/lib/pkgconfig"
+
+command: CoreBus.Desktop/CoreBus.Desktop.csproj
+
+finish-args:
+  - --device=dri
+  - --socket=x11
+  - --share=ipc
+  - --env=DOTNET_ROOT=/app/lib/dotnet
+
+modules:
+  - name: dotnet
+    buildsystem: simple
+    build-commands:
+    - /usr/lib/sdk/dotnet10/bin/install.sh
+
+  - name: CoreBus
+    buildsystem: simple
+    sources:
+      - type: git
+        url: https://github.com/AndreyAbdulkayumov/CoreBus
+      - ./nuget-sources.json
+    build-commands:
+      - dotnet publish CoreBus.Desktop.csproj -c Release --no-self-contained --source ./nuget-sources
+      - mkdir -p ${FLATPAK_DEST}/bin
+      - cp -r bin/Release/net10.0/publish/* ${FLATPAK_DEST}/bin
