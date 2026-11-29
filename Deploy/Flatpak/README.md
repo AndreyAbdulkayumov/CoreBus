@@ -36,6 +36,14 @@ bash Deploy/Flatpak/setup-dependencies.sh
 
 Flathub требует писать манифест без помощи ИИ, вручную открывать PR и самостоятельно писать текст заявки, коммитов и ответов на ревью. Если в приложение или его упаковку входят материалы, созданные с помощью ИИ, укажите затронутые части и примерный объём. Этот README и скрипты для локальных проверок подготовлены с помощью ИИ. Файл .desktop подготовлен с помощью ИИ целиком. ИИ использован для подготовки части MetaInfo и разметки списка возможностей. Текст списка предоставил автор CoreBus. [Политика Flathub](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
 
+Для офлайн-сборки создайте список NuGet из тех же исходников, которые выбрали для заявки. После подготовки Linux запустите из корня CoreBus следующий скрипт. Понадобится Python 3.10 или новее.
+
+```bash
+bash Deploy/Flatpak/generate-nuget-sources.sh
+```
+
+Скрипт запускает Flatpak .NET Generator для .NET 10 и Freedesktop 26.08, проверяет список по результату восстановления пакетов и сохраняет `Deploy/Flatpak/nuget-sources.json`. При переносе манифеста в форк положите сгенерированный JSON рядом с ним. [Flatpak .NET Generator](https://github.com/flatpak/flatpak-builder-tools/tree/master/dotnet)
+
 ### 2. Подготовьте ветку заявки
 
 На GitHub сделайте форк `flathub/flathub`, сняв флажок **Copy the master branch only**. На Linux с установленными Flatpak и Git откройте терминал в корне CoreBus. Подставьте свой логин GitHub, затем создайте ветку от `new-pr`.
