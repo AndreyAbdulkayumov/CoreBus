@@ -74,12 +74,12 @@ public class FileSystemService : IFileSystemService
 
     public void OpenUserManual()
     {
-        string manualFileName = 
+        var manualFileName = 
             string.Equals(_localization.CurrentLanguage.Code, "ru", StringComparison.OrdinalIgnoreCase)
                 ? "UserManual_ru.pdf"
                 : "UserManual_en.pdf";
 
-        string manualPath = Path.Combine("Documentation", manualFileName);
+        var manualPath = Path.Combine(AppContext.BaseDirectory, "Documentation", manualFileName);
 
         if (OperatingSystem.IsWindows())
         {
@@ -92,12 +92,12 @@ public class FileSystemService : IFileSystemService
             return;
         }
 
-        else if (OperatingSystem.IsLinux())
+        if (OperatingSystem.IsLinux())
         {
             Process.Start(new ProcessStartInfo
             {
                 FileName = "xdg-open",
-                Arguments = manualPath,
+                ArgumentList = { manualPath },
                 UseShellExecute = false,
             });
 

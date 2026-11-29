@@ -2,7 +2,6 @@ using Core.Models.Modbus.DataTypes;
 using Core.Models.Modbus.Message;
 using Core.Tests.Infrastructure;
 using Core.Tests.Modbus.Helpers;
-using Services.Interfaces;
 
 namespace Core.Tests.Modbus;
 
@@ -113,7 +112,7 @@ public class PDU_Test
 
     private void CheckReadFunction(ModbusReadFunction SelectedFunction, UInt16 Address, UInt16 NumberOfRegisters)
     {
-        MessageData Data = new ReadTypeMessage(
+        ModbusRequestData Data = new ModbusReadRequestData(
                 16,
                 Address,
                 NumberOfRegisters,
@@ -143,7 +142,7 @@ public class PDU_Test
 
         byte[] bytes = BitConverter.GetBytes(WriteData);
 
-        MessageData Data = new WriteTypeMessage(
+        ModbusRequestData Data = new ModbusWriteRequestData(
             16,
             Address,
             bytes,
@@ -179,7 +178,7 @@ public class PDU_Test
 
         (byte[] writeBytes, int numberOfCoils) = ModbusField.Get_WriteDataFromMultipleCoils(bitArray);
 
-        MessageData data = new WriteTypeMessage(
+        ModbusRequestData data = new ModbusWriteRequestData(
             16,
             address,
             writeBytes,
@@ -212,7 +211,7 @@ public class PDU_Test
 
         byte[] bytes = WriteData.SelectMany(BitConverter.GetBytes).ToArray();
 
-        MessageData Data = new WriteTypeMessage(
+        ModbusRequestData Data = new ModbusWriteRequestData(
             16,
             Address,
             bytes,

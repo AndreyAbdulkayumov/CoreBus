@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DynamicData" Version="9.4.33" />
-    <PackageReference Include="ReactiveUI.Avalonia.Reactive" Version="12.1.2" />
+    <PackageReference Include="DynamicData" Version="9.5.0" />
+    <PackageReference Include="ReactiveUI.Avalonia.Reactive" Version="12.1.9" />
   </ItemGroup>
 
   <ItemGroup>

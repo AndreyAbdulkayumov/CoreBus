@@ -131,7 +131,8 @@ public class ModbusClient_VM : ReactiveObject
         };
 
         Command_Open_ModbusScanner = ReactiveCommand.CreateFromTask(_openChildWindow.ModbusScanner);
-
+        Command_Open_ModbusScanner.ThrownExceptions.Subscribe(error => _messageBox.Show(_localization.Get("Message.Error.OpenModbusScannerWindow") + "\n\n" + error.Message, MessageType.Error, error));
+        
         Command_ClearData = ReactiveCommand.Create(() =>
         {
             if (CurrentModeViewModel is ModbusManualMode_VM manualMode)
@@ -177,16 +178,17 @@ public class ModbusClient_VM : ReactiveObject
                 }
             });
 
-        var isStartObservable = this
+        var monitoringStateByMode = this
             .WhenAnyValue(x => x.CurrentModeViewModel)
-            .Select(vm => vm as ModbusMonitoring_VM)
-            .Select(monitoringVM => monitoringVM?.WhenAnyValue(x => x.IsMonitoringRunning) ?? Observable.Return(false))
-            .Switch();
+            .Select(vm => vm is ModbusMonitoring_VM monitoringVM
+                ? monitoringVM.WhenAnyValue(x => x.IsMonitoringRunning)
+                : Observable.Return(false));
 
-        _buttonModbusScanner_IsEnabled = Observable.CombineLatest(
-                this.WhenAnyValue(x => x.UI_IsEnable),
-                isStartObservable,
-                (uiEnabled, isStart) => uiEnabled && !isStart)
+        _buttonModbusScanner_IsEnabled = this
+            .WhenAnyValue(x => x.UI_IsEnable)
+            .CombineLatest(
+                Observable.Switch(monitoringStateByMode),
+                (uiEnabled, isMonitoringRunning) => uiEnabled && !isMonitoringRunning)
             .ToProperty(this, x => x.ButtonModbusScanner_IsEnabled);
 
         // Действия после запуска приложения

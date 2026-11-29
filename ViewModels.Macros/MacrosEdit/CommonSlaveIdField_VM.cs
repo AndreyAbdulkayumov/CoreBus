@@ -1,7 +1,6 @@
 using Core.Models.Settings.FileTypes;
 using MessageBox.Core;
 using ReactiveUI.Reactive;
-using Services.Interfaces;
 using System.Globalization;
 using System.Text;
 using ViewModels.Validation;
@@ -63,19 +62,19 @@ namespace ViewModels.Macros.MacrosEdit
                 {
                     try
                     {
-                        if (values.Item1 == true && values.Item2 == true)
+                        if (values.Property1 && values.Property2)
                         {
                             return;
                         }
 
                         // Выбран шестнадцатеричный формат числа в полях Адрес и Данные
-                        if (values.Item1)
+                        if (values.Property1)
                         {
                             SelectNumberFormat_Hex();
                         }
 
                         // Выбран десятичный формат числа в полях Адрес и Данные
-                        else if (values.Item2)
+                        else if (values.Property2)
                         {
                             SelectNumberFormat_Dec();
                         }
@@ -109,19 +108,19 @@ namespace ViewModels.Macros.MacrosEdit
             if (!UseCommonSlaveId) 
                 return null;
 
-            string errorSource = LocalizationProvider.Get("Macros.AdditionalSettingsErrors") + "\n\n";
+            var errorSource = LocalizationProvider.Get("Macros.AdditionalSettingsErrors") + "\n\n";
 
             if (string.IsNullOrWhiteSpace(CommonSlaveId))
             {
                 return errorSource + LocalizationProvider.Get("Macros.CommonSlaveIdNotSet");
             }
 
-            StringBuilder message = new StringBuilder();
+            var message = new StringBuilder();
 
             if (!HasErrors) 
                 return null;
 
-            foreach (KeyValuePair<string, ValidateMessage> element in ActualErrors)
+            foreach (var element in ActualErrors)
             {
                 message.AppendLine($"[{GetFieldViewName(element.Key)}]\n{GetFullErrorMessage(element.Key)}\n");
             }
