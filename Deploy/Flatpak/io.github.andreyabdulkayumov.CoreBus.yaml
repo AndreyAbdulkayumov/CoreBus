@@ -28,7 +28,8 @@ modules:
     buildsystem: simple
     sources:
       - type: git
-        url: https://github.com/AndreyAbdulkayumov/CoreBus
+        url: https://github.com/AndreyAbdulkayumov/CoreBus.git
+        commit: 256e159f4675f67159a326cbf2b2f090326188ff
       - ./nuget-sources.json
     build-commands:
       - dotnet publish CoreBus.Desktop/CoreBus.Desktop.csproj -c Release --no-self-contained --source ./nuget-sources

@@ -11,10 +11,11 @@ if [[ ${1:-} == --help || ${1:-} == -h ]]; then
 fi
 
 install_test=false
-build_args=()
+# Avoid FUSE mounts for the cache when running the builder inside Flatpak.
+build_args=(--disable-rofiles-fuse)
 if [[ ${1:-} == --install ]]; then
     install_test=true
-    build_args=(--default-branch=test)
+    build_args+=(--default-branch=test)
     shift
 fi
 if (( $# != 1 )); then
