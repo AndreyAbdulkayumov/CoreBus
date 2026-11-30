@@ -50,8 +50,8 @@ work_dir=$(mktemp -d "$output_dir/preflight.XXXXXXXX")
 repo_dir="$work_dir/repo"
 printf 'Build directory: %s\n' "$work_dir"
 
-# flathub-build writes to builddir and repo in its working directory.
-flatpak run --user --filesystem="$manifest_dir:ro" --cwd="$manifest_dir" \
+# Manifest lint and flathub-build both need a writable directory for Flatpak Builder state.
+flatpak run --user --filesystem="$manifest_dir:ro" --filesystem="$work_dir" --cwd="$work_dir" \
     --command=flatpak-builder-lint "$builder" manifest "$manifest"
 flatpak run --user --filesystem="$manifest_dir:ro" --filesystem="$work_dir" --cwd="$work_dir" \
     --command=flathub-build "$builder" "${build_args[@]}" "$manifest"
