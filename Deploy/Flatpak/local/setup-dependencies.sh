@@ -33,16 +33,16 @@ if command -v apt-get >/dev/null; then
         printf 'Cannot find the ICU and OpenSSL runtime packages for .NET 10 in APT.\n' >&2
         exit 1
     fi
-    sudo apt-get install flatpak git curl tar gzip ca-certificates \
+    sudo apt-get install flatpak git curl tar gzip python3 ca-certificates \
         libc6 libgcc-s1 libgssapi-krb5-2 "$icu_package" "$ssl_package" libstdc++6 tzdata zlib1g
 elif command -v dnf >/dev/null; then
-    sudo dnf --refresh --best install flatpak git /usr/bin/curl tar gzip ca-certificates \
+    sudo dnf --refresh --best install flatpak git /usr/bin/curl tar gzip python3 ca-certificates \
         glibc libgcc krb5-libs libicu openssl-libs libstdc++ tzdata zlib
 else
     printf 'Install system packages with your distribution tools. Checking the required commands.\n'
 fi
 
-for tool in flatpak git curl tar gzip; do
+for tool in flatpak git curl tar gzip python3; do
     if ! command -v "$tool" >/dev/null; then
         printf 'Required command not found: %s\n' "$tool" >&2
         exit 1
@@ -78,4 +78,4 @@ flatpak install --user --noninteractive --or-update --arch="$arch" flathub \
     "org.freedesktop.Sdk//$runtime_version" \
     "org.freedesktop.Sdk.Extension.dotnet10//$runtime_version"
 
-printf '\nDependencies are ready. Run from the CoreBus directory:\n  bash Deploy/Flatpak/local/install-local.sh\n'
+printf '\nDependencies are ready. Run from the CoreBus directory:\n  bash Deploy/Flatpak/local/generate-nuget-sources.sh\n  bash Deploy/Flatpak/local/install-local.sh\n'

@@ -8,7 +8,7 @@
 bash Deploy/Flatpak/local/setup-dependencies.sh
 ```
 
-На системах с APT или DNF скрипт устанавливает или обновляет Flatpak, Git, средства загрузки и системные библиотеки .NET. Для этого он вызывает `sudo`. На других дистрибутивах заранее установите `flatpak`, `git`, `curl`, `tar`, `gzip` и системные библиотеки .NET 10 через свой пакетный менеджер. [Подготовка Flatpak по дистрибутивам](https://flathub.org/en/setup) · [Системные библиотеки .NET](https://learn.microsoft.com/en-us/dotnet/core/install/linux-scripted-manual#dependencies)
+На системах с APT или DNF скрипт устанавливает или обновляет Flatpak, Git, средства загрузки и системные библиотеки .NET. Для этого он вызывает `sudo`. На других дистрибутивах заранее установите `flatpak`, `git`, `curl`, `tar`, `gzip`, Python 3.10 или новее и системные библиотеки .NET 10 через свой пакетный менеджер. [Подготовка Flatpak по дистрибутивам](https://flathub.org/en/setup) · [Системные библиотеки .NET](https://learn.microsoft.com/en-us/dotnet/core/install/linux-scripted-manual#dependencies)
 
 Скрипт скачивает или обновляет .NET 10 SDK в `${XDG_DATA_HOME:-$HOME/.local/share}/corebus/dotnet`. При подготовке заполняется кэш NuGet для архитектуры машины по версиям проекта. Скрипт также устанавливает или обновляет пользовательские компоненты Flathub, в том числе `org.flatpak.Builder`, Freedesktop Platform и SDK 26.08, расширение SDK для .NET 10. [Установка .NET SDK](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script) · [Расширение SDK для .NET 10](https://github.com/flathub/org.freedesktop.Sdk.Extension.dotnet10)
 
@@ -20,7 +20,13 @@ bash Deploy/Flatpak/local/setup-dependencies.sh
 
 Понадобятся Linux с графическим сеансом, Flatpak и готовый манифест с зафиксированными исходниками и списком NuGet. Скрипт по умолчанию использует `Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.yaml`. Дополнительный аргумент позволяет передать другой манифест с тем же форматом имени файла, который требуется во Flathub.
 
-Команду установки запускайте из корня CoreBus. Остальные команды можно выполнить из любой папки.
+Если рядом с манифестом CoreBus ещё нет `nuget-sources.json`, сгенерируйте его из корня проекта. Повторите генерацию при изменении зависимостей NuGet. Для генерации требуется Python 3.10 или новее.
+
+```bash
+bash Deploy/Flatpak/local/generate-nuget-sources.sh
+```
+
+Скрипт сохраняет файл в `Deploy/Flatpak/nuget-sources.json`. После успешной генерации запустите команду установки из корня CoreBus. Команды запуска, проверки и удаления можно выполнить из любой папки.
 
 | Действие | Команда |
 | --- | --- |
