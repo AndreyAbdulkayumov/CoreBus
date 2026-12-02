@@ -1,9 +1,7 @@
 using MessageBox.Avalonia;
 using MessageBox.Core;
-using System.Threading.Tasks;
 using CoreBus.Base.Views;
 using Services.Interfaces;
-using System;
 
 namespace CoreBus.Base.Services;
 

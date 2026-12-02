@@ -1,7 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using System;
 using ViewModels.ModbusClient.Monitoring;
 
 namespace CoreBus.Base.Views.ModbusClient.Monitoring;

@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using System;
 using ViewModels.NoProtocol;
 
 namespace CoreBus.Base.Views.NoProtocol.TransmitMode;

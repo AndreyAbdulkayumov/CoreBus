@@ -4,9 +4,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
 using DynamicData;
-using System;
 using System.Collections.ObjectModel;
-using System.Threading.Tasks;
 using ViewModels.ModbusClient.Manual;
 using ViewModels.ModbusClient.Manual.DataTypes;
 

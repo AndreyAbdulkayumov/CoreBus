@@ -1,14 +1,13 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using System;
 
 namespace MessageBox.Avalonia.Views;
 
-public partial class ViewErrorWindow : Window
+internal partial class ViewErrorWindow : Window
 {
     private readonly ILocalizationService _localization;
-
+   
     public ViewErrorWindow(ILocalizationService localization)
     {
         _localization = localization ?? throw new ArgumentNullException(nameof(localization));

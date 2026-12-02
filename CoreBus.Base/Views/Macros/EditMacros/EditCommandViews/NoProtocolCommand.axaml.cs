@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using System;
 using ViewModels.Macros.MacrosEdit.CommandEdit;
 
 namespace CoreBus.Base.Views.Macros.EditMacros.EditCommandViews;

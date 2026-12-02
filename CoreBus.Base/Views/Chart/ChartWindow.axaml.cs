@@ -6,9 +6,7 @@ using ScottPlot;
 using ScottPlot.Avalonia;
 using ScottPlot.AxisLimitManagers;
 using ScottPlot.Plottables;
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
 using ViewModels.Chart;
 using ViewModels.Chart.DataTypes;
 
