@@ -1,6 +1,5 @@
 ﻿using Avalonia.Data.Converters;
 using MessageBox.Core;
-using System;
 using System.Globalization;
 
 namespace MessageBox.Avalonia.Converters;

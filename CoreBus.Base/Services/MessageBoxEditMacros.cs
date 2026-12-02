@@ -1,5 +1,3 @@
-using System;
-using System.Threading.Tasks;
 using MessageBox.Avalonia;
 using MessageBox.Core;
 using Services.Interfaces;

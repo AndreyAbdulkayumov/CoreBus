@@ -63,14 +63,35 @@ function Get-TargetFramework
 {
     param([string] $CsprojPath)
 
-    [xml] $xml = Get-Content -LiteralPath $CsprojPath -Raw -Encoding UTF8
-    $node = $xml.Project.PropertyGroup.TargetFramework | Select-Object -First 1
-    if ([string]::IsNullOrWhiteSpace($node))
+    $previousDotnetNoLogo = $env:DOTNET_NOLOGO
+    $previousDotnetAddGlobalToolsToPath = $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH
+    try
     {
-        throw "Не найден тег <TargetFramework> в '$CsprojPath'."
+        $env:DOTNET_NOLOGO = '1'
+        $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
+        # TargetFramework проверяется до очистки obj, поэтому пропускаем сгенерированные импорты NuGet.
+        $targetFramework = & dotnet msbuild $CsprojPath -nologo -nr:false -getProperty:TargetFramework `
+            -p:ImportProjectExtensionProps=false `
+            -p:ImportProjectExtensionTargets=false
+        $msbuildExitCode = $LASTEXITCODE
+    }
+    finally
+    {
+        $env:DOTNET_NOLOGO = $previousDotnetNoLogo
+        $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = $previousDotnetAddGlobalToolsToPath
     }
 
-    return $node.Trim()
+    if ($msbuildExitCode -ne 0)
+    {
+        throw "MSBuild не смог определить TargetFramework проекта '$CsprojPath'. Код завершения $msbuildExitCode. $targetFramework"
+    }
+
+    if ($targetFramework -isnot [string] -or [string]::IsNullOrWhiteSpace($targetFramework))
+    {
+        throw "MSBuild вернул пустое или неоднозначное значение TargetFramework для '$CsprojPath'. $targetFramework"
+    }
+
+    return $targetFramework.Trim()
 }
 
 function Assert-InnoSetupDefines
@@ -344,12 +365,12 @@ $installerOutputDir = Join-Path $repoRoot 'Deploy\WindowsInstaller'
 Write-Step "Проверка окружения"
 Assert-DotnetAvailable
 
+$targetFramework = Get-TargetFramework -CsprojPath $desktopCsproj
+Write-Host "TargetFramework: $targetFramework"
+
 Write-Step "Версия из CoreBus.Base.csproj"
 $Version = Get-ProjectVersion -CsprojPath $baseCsproj
 Write-Host "Версия: $Version"
-
-$targetFramework = Get-TargetFramework -CsprojPath $desktopCsproj
-Write-Host "TargetFramework: $targetFramework"
 
 $iscc = $null
 if (-not $SkipInstaller)

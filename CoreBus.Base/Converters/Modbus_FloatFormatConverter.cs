@@ -1,6 +1,5 @@
 ﻿using Avalonia.Data;
 using Avalonia.Data.Converters;
-using System;
 using System.Globalization;
 
 namespace CoreBus.Base.Converters;

@@ -5,9 +5,6 @@ using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using MessageBox.Avalonia.ViewModels;
 using MessageBox.Core;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace MessageBox.Avalonia.Views;
 

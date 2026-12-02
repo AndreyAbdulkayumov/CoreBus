@@ -5,8 +5,6 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Services.Interfaces;
-using System;
-using System.Threading.Tasks;
 using CoreBus.Base.Views;
 using CoreBus.Base.Views.Macros;
 using CoreBus.Base.Views.Macros.EditMacros;
