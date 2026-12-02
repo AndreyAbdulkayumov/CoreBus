@@ -10,7 +10,7 @@
 
 1. В файле проекта `CoreBus.Base` изменить версию в теге `Project\PropertyGroup\Version`. Собрать проект и проверить номер версии в окне "О приложении".
 
-1. При переходе на другую версию .NET изменить `TargetFramework` в корневом файле [`Directory.Build.props`](../Directory.Build.props).
+1. При переходе на другую версию .NET изменить `TargetFramework` в корневом файле `Directory.Build.props`.
 
 1. Подготовить скрипт установщика Windows (см. README.md в папке `CoreBus\Deploy\WindowsInstaller`).
 

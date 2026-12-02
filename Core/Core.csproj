@@ -5,7 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NCalcSync" Version="7.5.0" />
+    <PackageReference Include="NCalcSync" Version="7.6.0" />
     <PackageReference Include="System.IO.Ports" Version="10.0.15" />
   </ItemGroup>
 
