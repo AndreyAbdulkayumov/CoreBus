@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.andreyabdulkayumov.CoreBus</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>CoreBus</name>
+  <summary>Cross-platform Modbus (TCP/RTU/ASCII) GUI terminal</summary>
+  <developer id="io.github.andreyabdulkayumov">
+    <name>Andrey Abdulkayumov</name>
+  </developer>
+  <description>
+    <p>CoreBus is a cross-platform terminal for working with serial ports and TCP sockets with support for Modbus TCP/RTU/ASCII protocols.</p>
+    <p>Main features of the application:</p>
+    <p>1. Three operating modes: “No protocol”, “Modbus” and “Modbus monitoring”.</p>
+    <p>2. "No protocol":</p>
+    <ul>
+      <li>Working with data in string or byte format.</li>
+      <li>Support for different encodings.</li>
+      <li>Three sending modes: single, cyclic, file sending.</li>
+    </ul>
+    <p>3. "Modbus":</p>
+    <ul>
+      <li>Supports various variations of the Modbus protocol: TCP, RTU, ASCII and RTU / ASCII over TCP.</li>
+      <li>Convenient operation with recording functions.</li>
+      <li>Ability to work with float numbers.</li>
+      <li>Ability to work with binary data.</li>
+      <li>Modbus scanner that searches for devices on the communication line.</li>
+    </ul>
+    <p>4. "Modbus monitoring":</p>
+    <ul>
+      <li>Convenient display of registers.</li>
+      <li>Conversion to numeric types (Int16/32, float, etc.).</li>
+      <li>Conversions according to a given formula.</li>
+      <li>Plotting a chart in real time.</li>
+      <li>Logger.</li>
+    </ul>
+    <p>5. Macros:</p>
+    <ul>
+      <li>Separate macros for each operating mode.</li>
+      <li>A macro consists of an unlimited number of commands (actions).</li>
+      <li>For Modbus macros, it is possible to set a common Slave ID for the entire macro.</li>
+      <li>Import and export of macros.</li>
+    </ul>
+    <p>6. Dark and light application themes.</p>
+    <p>7. Presets with custom settings.</p>
+    <p>8. User manual (Russian, English).</p>
+    <p>9. Multi-language interface support: Russian, English, Hindi, Chinese (Simplified), German, Spanish, French, Korean, Portuguese.</p>
+  </description>
+  <launchable type="desktop-id">io.github.andreyabdulkayumov.CoreBus.desktop</launchable>
+  <url type="homepage">https://andreyabdulkayumov.github.io/TerminalProgram_Website/</url>
+  <url type="bugtracker">https://github.com/AndreyAbdulkayumov/CoreBus/issues</url>
+  <url type="vcs-browser">https://github.com/AndreyAbdulkayumov/CoreBus</url>
+  <screenshots>
+	<screenshot type="default">
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/ModbusDark.png</image>
+      <caption>Modbus workspace in the dark theme</caption>
+    </screenshot>
+	<screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/ModbusLight.png</image>
+      <caption>Modbus workspace in the light theme</caption>
+    </screenshot>
+	<screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/ModbusDataVisualization.jpg</image>
+      <caption>Modbus data visualization</caption>
+    </screenshot>
+	<screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/ModbusMonitoring.png</image>
+      <caption>Monitoring register values</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/Chart.png</image>
+      <caption>Live chart of register values</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/MacrosWorkspaceAndEdit.jpg</image>
+      <caption>Creating and editing command macros</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AndreyAbdulkayumov/CoreBus/ad09a7ad89953f041865a5ac4e86d2c4293ae3ff/Documentation/Screenshots/EN/NoProtocol.png</image>
+      <caption>No protocol mode</caption>
+    </screenshot> 
+  </screenshots>
+  <releases>
+    <release version="3.5.3" date="2026-09-30">
+      <url type="details">https://github.com/AndreyAbdulkayumov/CoreBus/releases/tag/3.5.3</url>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>
