@@ -2,7 +2,7 @@
 
 ## Подготовка Linux
 
-Перед локальной сборкой или проверкой заявки запустите из корня CoreBus [скрипт подготовки](setup-dependencies.sh) от своего пользователя.
+Для локальной сборки CoreBus Flatpak требуется Linux `x86_64`. Запустите из корня CoreBus [скрипт подготовки](setup-dependencies.sh) от своего пользователя.
 
 ```bash
 bash Deploy/Flatpak/local/setup-dependencies.sh
@@ -20,7 +20,7 @@ bash Deploy/Flatpak/local/setup-dependencies.sh
 
 Понадобятся Linux с графическим сеансом, Flatpak и готовый манифест с зафиксированными исходниками и списком NuGet. Скрипт по умолчанию использует `Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.yaml`. Дополнительный аргумент позволяет передать другой манифест с тем же форматом имени файла, который требуется во Flathub.
 
-Если рядом с манифестом CoreBus ещё нет `nuget-sources.json`, сгенерируйте его из корня проекта. Повторите генерацию при изменении зависимостей NuGet. Для генерации требуется Python 3.10 или новее.
+Сгенерируйте `nuget-sources.json` для `linux-x64` из корня проекта. Повторите генерацию при изменении зависимостей NuGet. Для генерации требуется Python 3.10 или новее.
 
 ```bash
 bash Deploy/Flatpak/local/generate-nuget-sources.sh

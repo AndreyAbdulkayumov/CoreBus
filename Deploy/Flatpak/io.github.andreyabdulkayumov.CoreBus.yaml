@@ -32,9 +32,9 @@ modules:
         commit: 256e159f4675f67159a326cbf2b2f090326188ff
       - ./nuget-sources.json
     build-commands:
-      - dotnet publish CoreBus.Desktop/CoreBus.Desktop.csproj -c Release --no-self-contained --source ./nuget-sources
+      - dotnet publish CoreBus.Desktop/CoreBus.Desktop.csproj -c Release --runtime linux-x64 --no-self-contained --source ./nuget-sources --output ./flatpak-publish
       - mkdir -p ${FLATPAK_DEST}/bin
-      - cp -r CoreBus.Desktop/bin/Release/net10.0/publish/. ${FLATPAK_DEST}/bin/
+      - cp -r ./flatpak-publish/. ${FLATPAK_DEST}/bin/
       - install -Dm644 Deploy/Flatpak/MainLogo.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/io.github.andreyabdulkayumov.CoreBus.png
       - install -Dm644 Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.desktop ${FLATPAK_DEST}/share/applications/io.github.andreyabdulkayumov.CoreBus.desktop
       - install -Dm644 Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.andreyabdulkayumov.CoreBus.metainfo.xml

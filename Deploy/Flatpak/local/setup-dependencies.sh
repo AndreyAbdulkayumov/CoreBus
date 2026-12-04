@@ -50,11 +50,10 @@ for tool in flatpak git curl tar gzip python3; do
 done
 
 arch=$(flatpak --default-arch)
-case $arch in
-    x86_64) rid=linux-x64 ;;
-    aarch64) rid=linux-arm64 ;;
-    *) printf 'Unsupported architecture: %s\n' "$arch" >&2; exit 1 ;;
-esac
+if [[ $arch != x86_64 ]]; then
+    printf 'CoreBus Flatpak builds require x86_64 (detected: %s).\n' "$arch" >&2
+    exit 1
+fi
 
 work_dir=$(mktemp -d)
 trap 'rm -rf -- "$work_dir"' EXIT
@@ -65,10 +64,10 @@ curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-
 bash "$work_dir/dotnet-install.sh" --channel 10.0 --install-dir "$sdk_dir" --no-path
 "$sdk_dir/dotnet" --version
 
-printf '\nRestoring CoreBus NuGet dependencies for %s\n' "$rid"
+printf '\nRestoring CoreBus NuGet dependencies for linux-x64\n'
 "$sdk_dir/dotnet" restore "$repo_root/CoreBus.Desktop/CoreBus.Desktop.csproj" \
-    --runtime "$rid" --artifacts-path "$work_dir/artifacts" \
-    -p:Configuration=Release -p:SelfContained=true -p:PublishSingleFile=true
+    --runtime linux-x64 --artifacts-path "$work_dir/artifacts" \
+    -p:Configuration=Release -p:SelfContained=false
 
 printf '\nInstalling or updating the user Flatpak build dependencies\n'
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo

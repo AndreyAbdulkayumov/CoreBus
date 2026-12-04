@@ -38,7 +38,7 @@ curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-
     "$generator_url" --output "$work_dir/flatpak-dotnet-generator.py"
 
 python3 "$work_dir/flatpak-dotnet-generator.py" "$work_dir/nuget-sources.json" \
-    CoreBus.Desktop/CoreBus.Desktop.csproj --dotnet 10 --freedesktop 26.08 \
+    CoreBus.Desktop/CoreBus.Desktop.csproj --dotnet 10 --freedesktop 26.08 --runtime linux-x64 \
     --dotnet-args -p:Configuration=Release -p:SelfContained=false --artifacts-path "$work_dir/artifacts"
 
 # The upstream tool may still emit JSON if dotnet restore fails.

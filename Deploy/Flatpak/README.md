@@ -8,7 +8,7 @@
 
 - Опубликуйте стабильный релиз CoreBus в его репозитории. Добавьте в исходники файл запуска `.desktop`, метаданные AppStream `.metainfo.xml`, иконку и сведения о лицензии. В MetaInfo укажите описание на английском, скриншоты и сведения о релизе. [Требования к метаданным](https://docs.flathub.org/docs/for-app-authors/requirements#required-metadata) · [Руководство по MetaInfo](https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines)
 - Выберите постоянный ID приложения. В командах ниже используется `io.github.andreyabdulkayumov.CoreBus` на основе адреса репозитория CoreBus. Если выберете другой ID, замените его в командах и метаданных. [Правила выбора ID](https://docs.flathub.org/docs/for-app-authors/requirements#application-id)
-- Напишите манифест `<ID>.yaml`, `<ID>.yml` или `<ID>.json`. Укажите зафиксированный релиз исходников, актуальную среду выполнения из Flathub и источники зависимостей NuGet для офлайн-сборки `CoreBus.Desktop/CoreBus.Desktop.csproj`. Flathub обычно собирает пакеты для `x86_64` и `aarch64`. Если поддерживается только одна архитектура, укажите её в `flathub.json`. [Сборка из исходников](https://docs.flathub.org/docs/for-app-authors/requirements#building-from-source) · [Необходимые файлы](https://docs.flathub.org/docs/for-app-authors/requirements#required-files)
+- Напишите манифест `<ID>.yaml`, `<ID>.yml` или `<ID>.json`. Укажите зафиксированный релиз исходников, актуальную среду выполнения из Flathub и источники зависимостей NuGet для офлайн-сборки `CoreBus.Desktop/CoreBus.Desktop.csproj` с RID `linux-x64`. Файл `flathub.json` ограничивает сборку архитектурой `x86_64`. [Сборка из исходников](https://docs.flathub.org/docs/for-app-authors/requirements#building-from-source) · [Необходимые файлы](https://docs.flathub.org/docs/for-app-authors/requirements#required-files)
 
 Файлы для установки уже находятся в исходниках CoreBus. При упаковке каждому соответствует путь внутри пакета.
 
@@ -28,7 +28,7 @@ Flathub требует писать манифест без помощи ИИ, �
 bash Deploy/Flatpak/local/generate-nuget-sources.sh
 ```
 
-Скрипт запускает Flatpak .NET Generator для .NET 10 и Freedesktop 26.08, проверяет список по результату восстановления пакетов и сохраняет `Deploy/Flatpak/nuget-sources.json`. При переносе манифеста в форк положите сгенерированный JSON рядом с ним. [Flatpak .NET Generator](https://github.com/flatpak/flatpak-builder-tools/tree/master/dotnet)
+Скрипт запускает Flatpak .NET Generator для .NET 10, Freedesktop 26.08 и RID `linux-x64`, проверяет список по результату восстановления пакетов и сохраняет `Deploy/Flatpak/nuget-sources.json`. [Flatpak .NET Generator](https://github.com/flatpak/flatpak-builder-tools/tree/master/dotnet)
 
 ### 2. Подготовьте ветку заявки
 
@@ -43,7 +43,7 @@ git clone --branch new-pr "https://github.com/$GITHUB_USER/flathub.git" "$FLATHU
 git -C "$FLATHUB_DIR" switch -c corebus-submission
 ```
 
-Поместите манифест и необходимые файлы упаковки, включая список источников NuGet, в корень форка. В заявку входят только файлы упаковки. Исходники CoreBus, иконка и метаданные загружаются из опубликованного релиза. [Порядок подачи заявки](https://docs.flathub.org/docs/for-app-authors/submission#submission-pr)
+Поместите манифест, `flathub.json` и сгенерированный `nuget-sources.json` в корень форка. В заявку входят только файлы упаковки. Исходники CoreBus, иконка и метаданные загружаются из опубликованного релиза. [Порядок подачи заявки](https://docs.flathub.org/docs/for-app-authors/submission#submission-pr)
 
 ### 3. Соберите и проверьте кандидат на публикацию
 
@@ -60,10 +60,10 @@ flatpak run --user "$APP_ID//test"
 
 ### 4. Отправьте заявку на ревью
 
-Добавьте манифест и через `git add` укажите имена остальных файлов упаковки. Проверьте, какие файлы подготовлены к коммиту.
+Добавьте манифест, `flathub.json` и `nuget-sources.json`. Проверьте, какие файлы подготовлены к коммиту.
 
 ```bash
-git -C "$FLATHUB_DIR" add -- "$APP_ID.yaml"
+git -C "$FLATHUB_DIR" add -- "$APP_ID.yaml" flathub.json nuget-sources.json
 git -C "$FLATHUB_DIR" diff --cached --name-only
 ```
 
