@@ -4,7 +4,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
   <name>CoreBus</name>
-  <summary>Cross-platform Modbus (TCP/RTU/ASCII) GUI terminal</summary>
+  <summary>Modbus (TCP/RTU/ASCII) GUI terminal</summary>
   <developer id="io.github.andreyabdulkayumov">
     <name>Andrey Abdulkayumov</name>
   </developer>
@@ -81,8 +81,8 @@
     </screenshot> 
   </screenshots>
   <releases>
-    <release version="3.5.3" date="2026-09-30">
-      <url type="details">https://github.com/AndreyAbdulkayumov/CoreBus/releases/tag/3.5.3</url>
+    <release version="3.5.4" date="2026-12-30">
+      <url type="details">Initial release on Flathub</url>
     </release>
   </releases>
   <content_rating type="oars-1.1" />
