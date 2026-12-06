@@ -12,18 +12,18 @@ bash Deploy/Flatpak/local/setup-dependencies.sh
 
 Повторить эту команду в случае обновления инструментов.
 
-Дополнительные компоненты для заявки `prepare-flathub.sh` получит по её манифесту при сборке.
+При сборке `install-local.sh` получит дополнительные компоненты, указанные в манифесте.
 
 Подготовка исходников и списка NuGet описана в инструкции по публикации. [Публикация CoreBus во Flathub](../README.md)
 
 ## Локальная установка по манифесту
 
-Скрипт для локальной установки `install-local.sh`. По умолчанию использует `Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.yaml`.
+Скрипт `install-local.sh` использует [основной манифест](../io.github.andreyabdulkayumov.CoreBus.yaml).
 
 Для начала нужно сгенерировать `nuget-sources.json`:
 
 ```bash
-bash Deploy/Flatpak/local/generate-nuget-sources.sh
+bash Deploy/Flatpak/generate-nuget-sources.sh
 ```
 
 Скрипт сохраняет файл в `Deploy/Flatpak/nuget-sources.json`. При изменении версий nuget-пакетов прогнать скрипт заново!

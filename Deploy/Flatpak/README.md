@@ -7,8 +7,8 @@
 ### 1. Подготовьте исходники и манифест
 
 - Опубликуйте стабильный релиз CoreBus в его репозитории. Добавьте в исходники файл запуска `.desktop`, метаданные AppStream `.metainfo.xml`, иконку и сведения о лицензии. В MetaInfo укажите описание на английском, скриншоты и сведения о релизе. [Требования к метаданным](https://docs.flathub.org/docs/for-app-authors/requirements#required-metadata) · [Руководство по MetaInfo](https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines)
-- Выберите постоянный ID приложения. В командах ниже используется `io.github.andreyabdulkayumov.CoreBus` на основе адреса репозитория CoreBus. Если выберете другой ID, замените его в командах и метаданных. [Правила выбора ID](https://docs.flathub.org/docs/for-app-authors/requirements#application-id)
-- Напишите манифест `<ID>.yaml`, `<ID>.yml` или `<ID>.json`. Укажите зафиксированный релиз исходников, актуальную среду выполнения из Flathub и источники зависимостей NuGet для офлайн-сборки `CoreBus.Desktop/CoreBus.Desktop.csproj` с RID `linux-x64`. Файл `flathub.json` ограничивает сборку архитектурой `x86_64`. [Сборка из исходников](https://docs.flathub.org/docs/for-app-authors/requirements#building-from-source) · [Необходимые файлы](https://docs.flathub.org/docs/for-app-authors/requirements#required-files)
+- ID приложения `io.github.andreyabdulkayumov.CoreBus` соответствует адресу репозитория CoreBus. [Правила выбора ID](https://docs.flathub.org/docs/for-app-authors/requirements#application-id)
+- Подготовьте основной манифест `Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.yaml`. Укажите зафиксированный релиз исходников, актуальную среду выполнения из Flathub и источники зависимостей NuGet для офлайн-сборки `CoreBus.Desktop/CoreBus.Desktop.csproj` с RID `linux-x64`. Файл `flathub.json` ограничивает сборку архитектурой `x86_64`. [Сборка из исходников](https://docs.flathub.org/docs/for-app-authors/requirements#building-from-source) · [Необходимые файлы](https://docs.flathub.org/docs/for-app-authors/requirements#required-files)
 
 Файлы для установки уже находятся в исходниках CoreBus. При упаковке каждому соответствует путь внутри пакета.
 
@@ -25,7 +25,7 @@ Flathub требует писать манифест без помощи ИИ, �
 Для офлайн-сборки создайте список NuGet из тех же исходников, которые выбрали для заявки. После [подготовки Linux](local/README.md#подготовка-linux) запустите из корня CoreBus следующий скрипт. Понадобится Python 3.10 или новее.
 
 ```bash
-bash Deploy/Flatpak/local/generate-nuget-sources.sh
+bash Deploy/Flatpak/generate-nuget-sources.sh
 ```
 
 Скрипт запускает Flatpak .NET Generator для .NET 10, Freedesktop 26.08 и RID `linux-x64`, проверяет список по результату восстановления пакетов и сохраняет `Deploy/Flatpak/nuget-sources.json`. [Flatpak .NET Generator](https://github.com/flatpak/flatpak-builder-tools/tree/master/dotnet)
@@ -47,14 +47,14 @@ git -C "$FLATHUB_DIR" switch -c corebus-submission
 
 ### 3. Соберите и проверьте кандидат на публикацию
 
-В том же терминале из корня CoreBus установите тестовую сборку по манифесту из форка. В примере используется расширение `.yaml`.
+Из корня CoreBus установите тестовую сборку по основному манифесту `Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.yaml`.
 
 ```bash
-bash Deploy/Flatpak/local/install-local.sh "$FLATHUB_DIR/$APP_ID.yaml"
+bash Deploy/Flatpak/local/install-local.sh
 flatpak run --user "$APP_ID//test"
 ```
 
-Скрипт использует `org.flatpak.Builder` для проверки манифеста, сборки в песочнице и проверки итогового OSTree-репозитория. После успешной проверки он устанавливает ветку `test` из этого репозитория. Чтобы только собрать и проверить репозиторий, передайте манифест в [prepare-flathub.sh](local/prepare-flathub.sh).
+Скрипт использует `org.flatpak.Builder` для проверки манифеста, сборки в песочнице и проверки итогового OSTree-репозитория. После успешной проверки он устанавливает ветку `test` из этого репозитория.
 
 Проверьте запуск, сохранение настроек, TCP и последовательный порт со штатными разрешениями пакета. [Сборка и проверка по инструкции Flathub](https://docs.flathub.org/docs/for-app-authors/submission#build-and-install)
 

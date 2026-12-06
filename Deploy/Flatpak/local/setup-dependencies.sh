@@ -77,4 +77,4 @@ flatpak install --user --noninteractive --or-update --arch="$arch" flathub \
     "org.freedesktop.Sdk//$runtime_version" \
     "org.freedesktop.Sdk.Extension.dotnet10//$runtime_version"
 
-printf '\nDependencies are ready. Run from the CoreBus directory:\n  bash Deploy/Flatpak/local/generate-nuget-sources.sh\n  bash Deploy/Flatpak/local/install-local.sh\n'
+printf '\nDependencies are ready. Run from the CoreBus directory:\n  bash Deploy/Flatpak/generate-nuget-sources.sh\n  bash Deploy/Flatpak/local/install-local.sh\n'
