@@ -14,17 +14,19 @@ bash Deploy/Flatpak/local/setup-dependencies.sh
 
 ## Локальная установка по манифесту
 
-Скрипт `install-local.sh` использует [основной манифест](../io.github.andreyabdulkayumov.CoreBus.yaml).
+1. Проверить хэш коммита в манифесте сборки.
 
-Для начала нужно сгенерировать `nuget-sources.json`:
+1. Сгенерировать `nuget-sources.json`:
 
-```bash
-bash Deploy/Flatpak/generate-nuget-sources.sh
-```
+    ```bash
+    bash Deploy/Flatpak/generate-nuget-sources.sh
+    ```
 
-Скрипт сохраняет файл в `Deploy/Flatpak/nuget-sources.json`. При изменении версий nuget-пакетов прогнать скрипт заново!
+    Скрипт сохраняет файл в `Deploy/Flatpak/nuget-sources.json`. При изменении версий nuget-пакетов прогнать скрипт заново!
 
-После успешной генерации запустить команду установки из корня CoreBus. Команды запуска, проверки и удаления можно выполнить из любой папки.
+1. Запустить скрипт установки. Он использует [основной манифест](../io.github.andreyabdulkayumov.CoreBus.yaml).
+
+Команды запуска, проверки и удаления можно выполнить из любой папки.
 
 | Действие | Команда |
 | --- | --- |
@@ -35,7 +37,7 @@ bash Deploy/Flatpak/generate-nuget-sources.sh
 
 Если пакет установлен, `flatpak info` покажет сведения о сборке. Если пакета нет, то команда сообщит об этом.
 
-Сборка использует исходники, зависимости, метаданные и разрешения из манифеста. Скрипт выводит путь к результату в `Deploy/Artifacts/Flatpak/preflight.XXXXXXXX/repo`.
+Скрипт выводит путь к результату в `Deploy/Artifacts/Flatpak/preflight.XXXXXXXX/repo`.
 
 Повторный запуск переустанавливает ветку `test`. При запуске указывать `//test`. У веток с одинаковым App ID общие данные пользователя. 
 
