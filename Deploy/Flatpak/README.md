@@ -10,7 +10,7 @@ Flatpak - это технология установки и запуска пр�
 
 `io.github.andreyabdulkayumov.CoreBus.metainfo.xml` - описание, которое будет отображено на странице приложения в Flathub.
 
-`io.github.andreyabdulkayumov.CoreBus.desktop` - файл с информацией о запуске и отображении приложения.
+`io.github.andreyabdulkayumov.CoreBus.desktop` - файл с информацией о запуске и отображении приложения в системе.
 
 `flathub.json` - настройка инфраструктуры сборки.
 
