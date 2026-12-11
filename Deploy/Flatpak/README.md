@@ -1,36 +1,26 @@
-# Публикация CoreBus во Flathub и локальная установка
+# Публикация приложения в Flathub
 
-Для публикации Flathub собирает CoreBus по манифесту из заявки на GitHub. Тот же манифест используется для [локальной тестовой установки](local/README.md).
+Если вдруг ты, мой дорогой автор, за истечением столь длительного промежутка времени забыл что такое flatpak и flathub, то я с радостью тебе напомню :)
 
-## Первая публикация во Flathub
+Flatpak - это технология установки и запуска приложений на Linux. А Flathub - это магазин приложений в формате flatpak.
 
-### 1. Подготовьте исходники и манифест
+В текущей папке находятся несколько важных файлов:
 
-- Опубликуйте стабильный релиз CoreBus в его репозитории. Добавьте в исходники файл запуска `.desktop`, метаданные AppStream `.metainfo.xml`, иконку и сведения о лицензии. В MetaInfo укажите описание на английском, скриншоты и сведения о релизе. [Требования к метаданным](https://docs.flathub.org/docs/for-app-authors/requirements#required-metadata) · [Руководство по MetaInfo](https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines)
-- ID приложения `io.github.andreyabdulkayumov.CoreBus` соответствует адресу репозитория CoreBus. [Правила выбора ID](https://docs.flathub.org/docs/for-app-authors/requirements#application-id)
-- Подготовьте основной манифест `Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.yaml`. Укажите зафиксированный релиз исходников, актуальную среду выполнения из Flathub и источники зависимостей NuGet для офлайн-сборки `CoreBus.Desktop/CoreBus.Desktop.csproj` с RID `linux-x64`. Файл `flathub.json` ограничивает сборку архитектурой `x86_64`. [Сборка из исходников](https://docs.flathub.org/docs/for-app-authors/requirements#building-from-source) · [Необходимые файлы](https://docs.flathub.org/docs/for-app-authors/requirements#required-files)
+`io.github.andreyabdulkayumov.CoreBus.yaml` - манифест сборки. flatpak-builder читает его, чтобы собрать приложение.
 
-Файлы для установки уже находятся в исходниках CoreBus. При упаковке каждому соответствует путь внутри пакета.
+`io.github.andreyabdulkayumov.CoreBus.metainfo.xml` - описание, которое будет отображено на странице приложения в Flathub.
 
-| Исходник | Путь в пакете |
-| --- | --- |
-| [io.github.andreyabdulkayumov.CoreBus.desktop](io.github.andreyabdulkayumov.CoreBus.desktop) | `/app/share/applications/io.github.andreyabdulkayumov.CoreBus.desktop` |
-| [io.github.andreyabdulkayumov.CoreBus.metainfo.xml](io.github.andreyabdulkayumov.CoreBus.metainfo.xml) | `/app/share/metainfo/io.github.andreyabdulkayumov.CoreBus.metainfo.xml` |
-| [MainLogo.png](MainLogo.png) | `/app/share/icons/hicolor/256x256/apps/io.github.andreyabdulkayumov.CoreBus.png` |
+`io.github.andreyabdulkayumov.CoreBus.desktop` - файл с информацией о запуске и отображении приложения.
 
-Файл `.desktop` запускает `CoreBus`, поэтому исполняемый файл с этим именем должен быть доступен из `/app/bin`. При подготовке следующего релиза обновите версию и дату в MetaInfo. [Расположение файлов Flatpak](https://docs.flatpak.org/en/latest/conventions.html) · [Проверка MetaInfo](https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines#validation)
+`flathub.json` - настройка инфраструктуры сборки.
 
-Flathub требует писать манифест без помощи ИИ, вручную открывать PR и самостоятельно писать текст заявки, коммитов и ответов на ревью. Если в приложение или его упаковку входят материалы, созданные с помощью ИИ, укажите затронутые части и примерный объём. Этот README и скрипты для локальных проверок подготовлены с помощью ИИ. Файл .desktop подготовлен с помощью ИИ целиком. ИИ использован для подготовки части MetaInfo и разметки списка возможностей. Текст списка предоставил автор CoreBus. [Политика Flathub](https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy)
+`generate-nuget-sources.sh` - скрипт для генерации файла `nuget-sources.json`. Он является удобной оберткой и использует стандартный flatpak-dotnet-generator.py, который рекомендует использовать официальная документация.
 
-Для офлайн-сборки создайте список NuGet из тех же исходников, которые выбрали для заявки. После [подготовки Linux](local/README.md#подготовка-linux) запустите из корня CoreBus следующий скрипт. Понадобится Python 3.10 или новее.
+### 1. Локальная проверка сборки
 
-```bash
-bash Deploy/Flatpak/generate-nuget-sources.sh
-```
+Посмотреть [инструкцию по локальной установке](./local/README.md). Проверить, что все работает, и приступать к следующим шагам.
 
-Скрипт запускает Flatpak .NET Generator для .NET 10, Freedesktop 26.08 и RID `linux-x64`, проверяет список по результату восстановления пакетов и сохраняет `Deploy/Flatpak/nuget-sources.json`. [Flatpak .NET Generator](https://github.com/flatpak/flatpak-builder-tools/tree/master/dotnet)
-
-### 2. Подготовьте ветку заявки
+### 2. Подготовка ветки заявки
 
 На GitHub сделайте форк `flathub/flathub`, сняв флажок **Copy the master branch only**. На Linux с установленными Flatpak и Git откройте терминал в корне CoreBus. Подставьте свой логин GitHub, затем создайте ветку от `new-pr`.
 
