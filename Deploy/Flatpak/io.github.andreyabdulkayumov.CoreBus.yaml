@@ -23,7 +23,8 @@ modules:
   - name: dotnet
     buildsystem: simple
     build-commands:
-    - /usr/lib/sdk/dotnet10/bin/install.sh
+      - /usr/lib/sdk/dotnet10/bin/install.sh
+      - install -Dm644 -t "${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/dotnet" /usr/lib/sdk/dotnet10/lib/LICENSE.txt /usr/lib/sdk/dotnet10/lib/ThirdPartyNotices.txt
 
   - name: CoreBus
     buildsystem: simple
