@@ -26,50 +26,36 @@ Flatpak Builder берёт исходники приложения из зада
 
 ### 3. Подготовка ветки заявки
 
-На GitHub сделайте форк `flathub/flathub`, сняв флажок **Copy the master branch only**. На Linux с установленными Flatpak и Git откройте терминал в корне CoreBus. Подставьте свой логин GitHub, затем создайте ветку от `new-pr`.
+* На GitHub сделать форк [репозиторий Flathub](https://github.com/flathub/flathub), сняв флажок **Copy the master branch only**.
+
+* На Linux с установленными Flatpak и Git открыть терминал в корне приложения и создать ветку от `new-pr`.
+
+    ```bash
+    git clone --branch new-pr "https://github.com/AndreyAbdulkayumov/flathub.git" "$PWD/../flathub-submission"
+    git -C "$PWD/../flathub-submission" switch -c corebus-submission
+    ```
+
+* Поместить манифест, `flathub.json` и сгенерированный `nuget-sources.json` в корень форка. В заявку должны входить только файлы упаковки. Все остальное загружается из опубликованного релиза.
+
+### 4. Отправка заявки на ревью
+
+Добавить манифест, `flathub.json` и сгенерированный `nuget-sources.json` в git. И отправить ветку в форк.
 
 ```bash
-GITHUB_USER='ваш-логин'
-APP_ID='io.github.andreyabdulkayumov.CoreBus'
-FLATHUB_DIR="$PWD/../flathub-submission"
-
-git clone --branch new-pr "https://github.com/$GITHUB_USER/flathub.git" "$FLATHUB_DIR"
-git -C "$FLATHUB_DIR" switch -c corebus-submission
+git -C "$PWD/../flathub-submission" commit
+git -C "$PWD/../flathub-submission" push -u origin corebus-submission
 ```
 
-Поместите манифест, `flathub.json` и сгенерированный `nuget-sources.json` в корень форка. В заявку входят только файлы упаковки. Исходники CoreBus, иконка и метаданные загружаются из опубликованного релиза. [Порядок подачи заявки](https://docs.flathub.org/docs/for-app-authors/submission#submission-pr)
+Далее на GitHub открыть pull request из своей ветки `corebus-submission` в `flathub/flathub:new-pr`. Использовать такой заголовок `Add io.github.andreyabdulkayumov.CoreBus` и обосновать запрошенные разрешения. После прохождения ревью тестовую сборку можно запустить комментарием `bot, build`. [Подробнее про подачу заявки и ревью](https://docs.flathub.org/docs/for-app-authors/submission#submission-pr)
 
-### 4. Соберите и проверьте кандидат на публикацию
+После одобрения Flathub создаст отдельный репозиторий приложения, соберёт пакет и опубликует его. Далее нужно будет принять приглашение в репозиторий приложения в течение недели. 
 
-Из корня CoreBus установите тестовую сборку по основному манифесту `Deploy/Flatpak/io.github.andreyabdulkayumov.CoreBus.yaml`.
+Следующие стабильные версии подаются через PR в ветку `master` репозитория приложения. 
 
-```bash
-bash Deploy/Flatpak/local/install-local.sh
-flatpak run --user "$APP_ID//test"
-```
+[Одобрение заявки](https://docs.flathub.org/docs/for-app-authors/submission#approval) 
 
-Скрипт использует `org.flatpak.Builder` для проверки манифеста, сборки в песочнице и проверки итогового OSTree-репозитория. После успешной проверки он устанавливает ветку `test` из этого репозитория.
+[Публикация обновлений](https://docs.flathub.org/docs/for-app-authors/maintenance#creating-updates)
 
-Проверьте запуск, сохранение настроек, TCP и последовательный порт со штатными разрешениями пакета. [Сборка и проверка по инструкции Flathub](https://docs.flathub.org/docs/for-app-authors/submission#build-and-install)
+Когда пакет появится во Flathub, его можно установить командой `flatpak install --user flathub "io.github.andreyabdulkayumov.CoreBus"`. 
 
-### 5. Отправьте заявку на ревью
-
-Добавьте манифест, `flathub.json` и `nuget-sources.json`. Проверьте, какие файлы подготовлены к коммиту.
-
-```bash
-git -C "$FLATHUB_DIR" add -- "$APP_ID.yaml" flathub.json nuget-sources.json
-git -C "$FLATHUB_DIR" diff --cached --name-only
-```
-
-Введите своё сообщение коммита в редакторе Git и отправьте ветку в форк.
-
-```bash
-git -C "$FLATHUB_DIR" commit
-git -C "$FLATHUB_DIR" push -u origin corebus-submission
-```
-
-В интерфейсе GitHub откройте pull request из своей ветки `corebus-submission` в `flathub/flathub:new-pr`. Используйте формат заголовка `Add <ID приложения>`, сохраните шаблон заявки и обоснуйте запрошенные разрешения. После устранения замечаний ревьюеров тестовую сборку можно запустить комментарием `bot, build`. [Подача заявки и ревью](https://docs.flathub.org/docs/for-app-authors/submission#submission-pr)
-
-После одобрения Flathub создаст отдельный репозиторий приложения, соберёт пакет и опубликует его. Включите двухфакторную аутентификацию на GitHub и примите приглашение в репозиторий приложения в течение недели. Следующие стабильные версии подаются через PR в ветку `master` репозитория приложения. [Одобрение заявки](https://docs.flathub.org/docs/for-app-authors/submission#approval) · [Публикация обновлений](https://docs.flathub.org/docs/for-app-authors/maintenance#creating-updates)
-
-Когда пакет появится во Flathub, его можно установить командой `flatpak install --user flathub "$APP_ID"`. Тестовую ветку при необходимости можно удалить отдельно командой `flatpak uninstall --user "$APP_ID//test"`.
+Тестовую ветку при необходимости можно удалить отдельно командой `flatpak uninstall --user "io.github.andreyabdulkayumov.CoreBus//test"`.
