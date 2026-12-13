@@ -82,7 +82,9 @@
   </screenshots>
   <releases>
     <release version="3.5.4" date="2026-12-30">
-      <url type="details">Initial release</url>
+      <description>
+        <p>Initial release on Flathub.</p>
+      </description>
     </release>
   </releases>
   <content_rating type="oars-1.1" />
