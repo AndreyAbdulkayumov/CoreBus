@@ -31,7 +31,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/AndreyAbdulkayumov/CoreBus.git
-        commit: 256e159f4675f67159a326cbf2b2f090326188ff
+        commit: 31c72be71c1c672a4711158f51285871b5203392
       - ./nuget-sources.json
     build-commands:
       - dotnet publish CoreBus.Desktop/CoreBus.Desktop.csproj -c Release --runtime linux-x64 --no-self-contained --source ./nuget-sources --output ./flatpak-publish
