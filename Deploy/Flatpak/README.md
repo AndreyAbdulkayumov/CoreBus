@@ -40,14 +40,15 @@ Flatpak - это технология установки и запуска пр�
     git -C "$PWD/../flathub-submission" switch -c corebus-submission
     ```
 
-* Поместить манифест, `flathub.json` и сгенерированный `nuget-sources.json` в корень форка. В заявку должны входить только файлы упаковки. Исходники, иконка и метаданные берутся из указанного коммита. Зависимости загружаются из NuGet.
+* Поместить манифест, `flathub.json` и сгенерированный `nuget-sources.json` в корень форка (в папку flathub-submission). В заявку должны входить только файлы упаковки. Исходники, иконка и метаданные берутся из указанного коммита. Зависимости загружаются из NuGet.
 
 ### 4. Отправка заявки на ревью
 
-Добавить манифест, `flathub.json` и сгенерированный `nuget-sources.json` в git. И отправить ветку в форк.
+Добавить манифест, `flathub.json` и сгенерированный `nuget-sources.json` в git. В сообщении коммита указать версию приложения. Затем отправить ветку в форк.
 
 ```bash
-git -C "$PWD/../flathub-submission" commit
+git -C "$PWD/../flathub-submission" add .
+git -C "$PWD/../flathub-submission" commit -m "publish corebus version 3.5.4"
 git -C "$PWD/../flathub-submission" push -u origin corebus-submission
 ```
 
