@@ -82,6 +82,8 @@ CoreBus — кроссплатформенный терминал для раб�
 
 * [Chocolatey](https://community.chocolatey.org/packages/corebus)
 
+* [Flathub](https://flathub.org/ru/apps/io.github.andreyabdulkayumov.CoreBus) (версия для Linux)
+
 ## *Помощь проекту*
 Автор будет благодарен за любую поддержку. Реквизиты указаны по [ссылке](https://andreyabdulkayumov.github.io/TerminalProgram_Website/donate.html).
 

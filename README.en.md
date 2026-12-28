@@ -82,6 +82,8 @@ The application is available on the following platforms:
 
 * [Chocolatey](https://community.chocolatey.org/packages/corebus)
 
+* [Flathub](https://flathub.org/ru/apps/io.github.andreyabdulkayumov.CoreBus) (Linux version)
+
 ## *Support the project*
 Any support is greatly appreciated. Payment details are available at the [link](https://andreyabdulkayumov.github.io/TerminalProgram_Website/donate.html).
 
